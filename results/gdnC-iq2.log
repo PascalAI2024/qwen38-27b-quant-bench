@@ -1,0 +1,4 @@
+rc=0 16m magic=GGUF
+llama_model_quantize_impl: quant size  =  8996.08 MiB (2.76 BPW)
+gdnC-IQ2,8.795,9.1220,0.382831,0.208069,18.534,73.247
+=== vs REF-IQ2_XXS: 8.747 GiB PPL 8.5352 KLD 0.301393 top1 76.533 ===

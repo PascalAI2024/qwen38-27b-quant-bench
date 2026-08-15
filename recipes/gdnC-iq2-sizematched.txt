@@ -1,0 +1,14 @@
+blk\.64\.[a-z_.]*weight$=q4_K
+blk\.0\.[a-z_]+\.weight$=q4_K
+blk\.[0-9]+\.attn_qkv\.weight$=iq4_xs
+blk\.[0-9]+\.ssm_alpha\.weight$=iq4_xs
+blk\.[0-9]+\.ssm_beta\.weight$=iq4_xs
+blk\.[0-9]+\.attn_k\.weight$=iq4_xs
+blk\.[0-9]+\.attn_v\.weight$=q5_K
+blk\.[0-9]+\.ssm_out\.weight$=iq4_xs
+blk\.[0-9]+\.attn_gate\.weight$=iq4_xs
+blk\.[0-9]+\.ffn_gate\.weight$=iq1_m
+blk\.[0-9]+\.ffn_up\.weight$=iq1_m
+blk\.[0-9]+\.ffn_down\.weight$=iq2_xxs
+blk\.[0-9]+\.attn_q\.weight$=iq3_s
+blk\.[0-9]+\.attn_output\.weight$=iq3_s

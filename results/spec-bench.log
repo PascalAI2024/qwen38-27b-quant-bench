@@ -1,0 +1,48 @@
+=== START 2026-08-15T08:36:37Z ===
+NVIDIA GeForce RTX 4080 SUPER, 16376 MiB, 8.9
+64
+Setting up python3-dev (3.10.6-1~22.04.1) ...
+Processing triggers for libc-bin (2.35-0ubuntu3.8) ...
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+building for sm_89
+CMAKE_BUILD_TYPE=Release
+CMake Warning at vendor/cpp-httplib/CMakeLists.txt:152 (message):
+  OpenSSL not found, HTTPS support disabled
+
+
+[100%] Linking CXX executable ../../bin/llama-server
+[100%] Built target llama-server
+/usr/local/lib/python3.10/dist-packages/huggingface_hub/constants.py:310: FutureWarning: The `HF_HUB_ENABLE_HF_TRANSFER` environment variable is deprecated as 'hf_transfer' is not used anymore. Please use `HF_XET_HIGH_PERFORMANCE` instead to enable high performance transfer with Xet. Visit https://huggingface.co/docs/huggingface_hub/package_reference/environment_variables#hfxethighperformance for more details.
+  warnings.warn(
+[90mHint: The `hf-cli` skill is not installed. Run `hf skills add -g --claude` to teach your AI agents how to use the `hf` CLI.[0m
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[32m✓ Downloaded[0m
+  path: /workspace/models/Qwen3.8-27B-UD-Q3_K_XL.gguf
+=== none ===
+  prose: n=7 median=30.73 IQR=29.71-31.36 range=29.24-31.60
+  rewrite: n=7 median=30.85 IQR=28.98-30.96 range=28.19-31.44
+=== ngram-mod ===
+  prose: n=7 median=30.86 IQR=29.69-31.53 range=29.18-31.82
+  rewrite: n=6 median=30.87 IQR=29.69-31.75 range=28.66-36.56
+=== ngram-simple ===
+  prose: n=7 median=29.84 IQR=27.89-30.71 range=27.75-31.03
+  rewrite: n=7 median=32.42 IQR=31.94-36.41 range=31.35-41.03
+=== ngram-map-k ===
+  prose: n=7 median=30.76 IQR=29.65-31.18 range=29.01-31.60
+  rewrite: n=7 median=31.17 IQR=29.06-31.66 range=28.87-32.52
+=== draft-mtp ===
+  prose: n=7 median=41.42 IQR=37.73-43.22 range=35.39-47.63
+  rewrite: n=7 median=46.87 IQR=42.44-47.00 range=42.22-50.27
+=== RESULTS ===
+config,family,n,median,p25,p75,min,max,vram_mib
+none,prose,7,30.73,29.71,31.36,29.24,31.60,13256
+none,rewrite,7,30.85,28.98,30.96,28.19,31.44,13256
+ngram-mod,prose,7,30.86,29.69,31.53,29.18,31.82,13348
+ngram-mod,rewrite,6,30.87,29.69,31.75,28.66,36.56,13348
+ngram-simple,prose,7,29.84,27.89,30.71,27.75,31.03,13286
+ngram-simple,rewrite,7,32.42,31.94,36.41,31.35,41.03,13286
+ngram-map-k,prose,7,30.76,29.65,31.18,29.01,31.60,13286
+ngram-map-k,rewrite,7,31.17,29.06,31.66,28.87,32.52,13286
+draft-mtp,prose,7,41.42,37.73,43.22,35.39,47.63,15332
+draft-mtp,rewrite,7,46.87,42.44,47.00,42.22,50.27,15332
+=== END 2026-08-15T08:52:52Z ===

@@ -1,0 +1,25 @@
+=== fix run 2026-08-15T09:27:27Z ===
+152
+--- dry-run check ---
+llama_model_quantize_impl: quant size  =  7036.03 MiB (2.16 BPW)
+dry-run OK
+stock-IQ1_S rc=0 5m13s size=6.88GiB magic=GGUF
+llama_model_quantize_impl: quant size  =  7036.03 MiB (2.16 BPW)
+stock-IQ1_M rc=0 20m21s size=7.32GiB magic=GGUF
+llama_model_quantize_impl: quant size  =  7495.00 MiB (2.30 BPW)
+gdn-IQ1_S rc=0 9m7s size=7.57GiB magic=GGUF
+llama_model_quantize_impl: quant size  =  7746.59 MiB (2.38 BPW)
+gdn-IQ1_M rc=0 16m20s size=9.25GiB magic=GGUF
+llama_model_quantize_impl: quant size  =  9462.84 MiB (2.91 BPW)
+grep: /workspace/q-q8.log: No such file or directory
+-rw-r--r-- 1 root root 12664728820 Aug 15 10:19 /workspace/eval/q8-kl-base.dat
+  gdn-IQ1_M gib=9.251 ppl=9.0438 kld=NA top1=73.537
+  gdn-IQ1_S gib=7.575 ppl=10.3259 kld=NA top1=68.643
+  stock-IQ1_M gib=7.329 ppl=12.0328 kld=NA top1=65.506
+  stock-IQ1_S gib=6.881 ppl=14.9721 kld=NA top1=60.494
+=== RESULTS ===
+name,gib,ppl,mean_kld,top1_agree
+gdn-IQ1_M,9.251,9.0438,NA,73.537
+gdn-IQ1_S,7.575,10.3259,NA,68.643
+stock-IQ1_M,7.329,12.0328,NA,65.506
+stock-IQ1_S,6.881,14.9721,NA,60.494
