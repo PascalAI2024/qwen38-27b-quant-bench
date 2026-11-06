@@ -2,6 +2,10 @@
 
 Qwen3.8-27B is a 27.32B dense vision-language model with a hybrid Gated DeltaNet / attention architecture. The published GGUF ladders stop at IQ2_XXS (~9.0 GB). This repo pushes below that, and — more usefully — measures **which knobs actually matter** when the constraint is 16 GB of VRAM rather than raw model quality.
 
+![Median decode throughput by speculative decoding config](docs/img/spec-decode.png)
+
+Median decode throughput per `--spec-type`, n=7 distinct prompts per cell (n=6 for ngram-mod on rewrite prompts), server restarted between configs, measured through `llama-server` on a headless rented RTX 4080 SUPER. Bars are medians, whiskers p25 to p75. Raw rows: [`results/spec-bench.csv`](results/spec-bench.csv).
+
 Two separate findings live here:
 
 1. **Quantization**: does protecting the Gated DeltaNet path buy measurable quality at a fixed size?
@@ -89,6 +93,14 @@ Two general lessons: **never filter a quantizer's stderr** — you will discard 
 
 See [`recipes/README.md`](recipes/README.md) for the quantization recipes and [`scripts/`](scripts/) for the harnesses.
 
+Both README charts are drawn from the measured CSVs, not from typed-in numbers:
+
+```bash
+python scripts/plot-results.py   # needs matplotlib; reads results/*.csv
+```
+
+It also prints the median deltas it plots, which is how the +35% / +52% figures in Result 1 are checked.
+
 ## Limitations
 
 Read these before citing any number here.
@@ -112,7 +124,7 @@ Kept deliberately, because the discarded measurements are instructive:
 
 ## Result 1: MTP wins — but only on a dedicated card
 
-`llama-server -ngl 65 -c 4096`, n=7 distinct prompts per cell, server restarted per config, median reported. Run on a **headless rented RTX 4080 SUPER**.
+`llama-server -ngl 65 -c 4096`, n=7 distinct prompts per cell (6 for ngram-mod on rewrite prompts), server restarted per config, median reported. Run on a **headless rented RTX 4080 SUPER**.
 
 | `--spec-type` | prose t/s | rewrite t/s | VRAM |
 |---|---|---|---|
@@ -157,6 +169,10 @@ Perplexity on wikitext-2 test, 100 chunks at `-c 512`, against a locally-built *
 | gdn-IQ1_S | 7.58 GiB | 10.3259 | 0.527 | 68.64% |
 | stock-IQ1_M | 7.33 GiB | 12.0328 | 0.659 | 65.51% |
 | stock-IQ1_S | 6.88 GiB | 14.9721 | 0.896 | 60.49% |
+
+![Wikitext-2 perplexity against file size](docs/img/quant-quality.png)
+
+Every candidate in [`results/quality.csv`](results/quality.csv), all seven including both published reference files. Marker area shows mean KL divergence, which moves even when perplexity barely does. Lower left is better.
 
 ### The decisive test
 
