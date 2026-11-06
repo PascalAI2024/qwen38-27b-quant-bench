@@ -176,7 +176,7 @@ Every candidate in [`results/quality.csv`](results/quality.csv), all seven inclu
 
 ### The decisive test
 
-`gdnC-IQ2` was built to match the published IQ2_XXS in size (8,996 vs 8,957 MiB — 0.5% apart) so the comparison isolates **bit allocation** rather than bit count. It lost: 7% worse perplexity, **27% worse KL divergence**, 3.3 points worse top-1.
+`gdnC-IQ2` was built to match the published IQ2_XXS in size (9,006 vs 8,957 MiB (8.795 vs 8.747 GiB in results/quality.csv) — 0.5% apart) so the comparison isolates **bit allocation** rather than bit count. It lost: 7% worse perplexity, **27% worse KL divergence**, 3.3 points worse top-1.
 
 ### Why the IQ1 results pointed the wrong way
 
